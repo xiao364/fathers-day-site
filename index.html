@@ -174,6 +174,14 @@
       padding: 22px 0 56px;
       position: relative;
       z-index: 1;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .page.ready {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .topbar {
@@ -269,6 +277,23 @@
       animation: strokePulse 5s ease-in-out infinite;
     }
 
+    h1::after {
+      content: "";
+      display: block;
+      width: min(420px, 72%);
+      height: 10px;
+      margin-top: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(239,196,93,0), rgba(239,196,93,0.8), rgba(255,255,255,0.35), rgba(239,196,93,0));
+      filter: blur(8px);
+      animation: titleGlow 5s ease-in-out infinite;
+    }
+
+    @keyframes titleGlow {
+      0%, 100% { opacity: 0.45; transform: translateX(0); }
+      50% { opacity: 0.9; transform: translateX(16px); }
+    }
+
     @keyframes strokePulse {
       0%, 100% { -webkit-text-stroke-color: rgba(255,240,180,0.84); }
       50% { -webkit-text-stroke-color: rgba(255,240,180,1); }
@@ -338,6 +363,12 @@
       border: 0;
       background: linear-gradient(135deg, #fff5ca, var(--gold));
       box-shadow: 0 16px 44px rgba(239,196,93,0.2);
+      animation: buttonPulse 3.2s ease-in-out infinite;
+    }
+
+    @keyframes buttonPulse {
+      0%, 100% { box-shadow: 0 16px 44px rgba(239,196,93,0.18); }
+      50% { box-shadow: 0 18px 64px rgba(239,196,93,0.34); }
     }
 
     .poster-wrap { animation: fadeUp 1.05s ease-out .28s both; }
@@ -405,6 +436,7 @@
       letter-spacing: 0.28em;
       text-transform: uppercase;
       animation: flicker 5s linear infinite;
+      text-shadow: 0 0 18px rgba(239,196,93,0.28);
     }
 
     @keyframes flicker {
@@ -437,7 +469,7 @@
       position: absolute;
       left: 28px;
       right: 28px;
-      bottom: 134px;
+      bottom: 178px;
       z-index: 3;
       font-size: clamp(30px, 3.6vw, 44px);
       font-weight: 900;
@@ -458,6 +490,30 @@
       border-radius: 24px;
       background: rgba(4,9,6,0.8);
       animation: scorePulse 4.4s ease-in-out infinite;
+      overflow: hidden;
+    }
+
+    .score-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), transparent 20%, transparent 80%, rgba(255,255,255,0.04));
+      pointer-events: none;
+    }
+
+    .score-card::after {
+      content: "";
+      position: absolute;
+      inset: -30% 0;
+      background: linear-gradient(180deg, transparent 44%, rgba(255,255,255,0.16) 50%, transparent 56%);
+      opacity: 0.22;
+      pointer-events: none;
+      animation: scanline 4.6s linear infinite;
+    }
+
+    @keyframes scanline {
+      from { transform: translateY(-36%); }
+      to { transform: translateY(36%); }
     }
 
     @keyframes scorePulse {
@@ -586,6 +642,169 @@
       100% { opacity: 0; transform: translate(-50%, -56%) scale(1.08); }
     }
 
+    .commentary {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      z-index: 13;
+      width: min(780px, calc(100% - 28px));
+      padding: 16px 20px;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 18px;
+      background: rgba(7,14,10,0.86);
+      color: var(--paper);
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 18px 52px rgba(0,0,0,0.36);
+    }
+
+    .commentary.on {
+      animation: commentaryIn 3.2s ease forwards;
+    }
+
+    .commentary strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .commentary p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    @keyframes commentaryIn {
+      0% { opacity: 0; transform: translate(-50%, 24px); }
+      12%, 82% { opacity: 1; transform: translate(-50%, 0); }
+      100% { opacity: 0; transform: translate(-50%, 10px); }
+    }
+
+    .finale {
+      position: fixed;
+      inset: 0;
+      z-index: 21;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        radial-gradient(circle at center, rgba(239,196,93,0.16), rgba(4,7,6,0.94) 58%, #040706),
+        linear-gradient(180deg, rgba(229,9,20,0.08), transparent 28%);
+    }
+
+    .finale.on {
+      animation: finaleIn 3.8s ease forwards;
+    }
+
+    .finale-card {
+      width: min(720px, 100%);
+      padding: 34px;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 30px;
+      background: rgba(7,14,10,0.78);
+      box-shadow: 0 34px 100px rgba(0,0,0,0.42);
+      text-align: center;
+      transform: translateY(24px) scale(.96);
+    }
+
+    .finale.on .finale-card {
+      animation: finaleCardIn 1s cubic-bezier(.16,.84,.22,1) forwards;
+    }
+
+    .finale-card span {
+      display: block;
+      margin-bottom: 14px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+    }
+
+    .finale-card strong {
+      display: block;
+      font-size: clamp(36px, 7vw, 64px);
+      line-height: .95;
+      letter-spacing: -.08em;
+      text-shadow: 0 20px 70px rgba(0,0,0,0.56);
+    }
+
+    .finale-card p {
+      margin: 18px 0 0;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    @keyframes finaleIn {
+      0%, 100% { opacity: 0; }
+      12%, 84% { opacity: 1; }
+    }
+
+    @keyframes finaleCardIn {
+      to { transform: translateY(0) scale(1); }
+    }
+
+    .impact-rings {
+      position: fixed;
+      inset: 0;
+      z-index: 9;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+    }
+
+    .impact-rings.on { animation: ringsFade 1s ease forwards; }
+
+    .impact-rings::before,
+    .impact-rings::after {
+      content: "";
+      position: absolute;
+      width: 16rem;
+      height: 16rem;
+      border-radius: 50%;
+      border: 2px solid rgba(239,196,93,0.56);
+      box-shadow: 0 0 32px rgba(239,196,93,0.18);
+      animation: ringExpand 1s ease-out forwards;
+    }
+
+    .impact-rings::after {
+      width: 9rem;
+      height: 9rem;
+      animation-delay: .12s;
+    }
+
+    @keyframes ringExpand {
+      from { transform: scale(.25); opacity: .9; }
+      to { transform: scale(2.4); opacity: 0; }
+    }
+
+    @keyframes ringsFade { to { opacity: 0; } }
+
+    .flash-white {
+      position: fixed;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(255,255,255,0.72), transparent 55%);
+      opacity: 0;
+    }
+
+    .flash-white.on { animation: flashWhite .6s ease-out; }
+
+    @keyframes flashWhite {
+      0% { opacity: 0; }
+      18% { opacity: .7; }
+      100% { opacity: 0; }
+    }
+
     .confetti {
       position: fixed;
       top: -24px;
@@ -640,6 +859,10 @@
     <div class="beam c"></div>
   </div>
   <div class="grain" aria-hidden="true"></div>
+  <div class="flash-white" id="flashWhite" aria-hidden="true"></div>
+  <div class="impact-rings" id="impactRings" aria-hidden="true"></div>
+  <div class="commentary" id="commentaryBox" aria-hidden="true"><strong>解说席</strong><p id="commentaryText">比赛即将开始，镜头已经对准今晚的主角。</p></div>
+  <div class="finale" id="finaleBox" aria-hidden="true"><div class="finale-card"><span>Final Whistle</span><strong>献给爸爸</strong><p>今晚的每一个进球，都献给家里那位永远可靠的队长。</p></div></div>
 
   <div class="cold-open" aria-hidden="true">
     <div class="open-stack">
@@ -651,8 +874,8 @@
 
   <div class="goal-banner" id="goalBanner" aria-hidden="true">GOAL!</div>
 
-  <main class="page">
-    <nav class="topbar">
+  <main class="page" id="pageRoot">
+    <nav class="topbar" id="topbar">
       <div class="brand"><span class="netflix-bar"></span> Dad's Championship Documentary</div>
       <div class="meta">Father's Day 2026 · Feature Presentation</div>
     </nav>
@@ -676,13 +899,13 @@
       </div>
 
       <aside class="poster-wrap">
-        <div class="poster">
+        <div class="poster" id="poster">
           <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1100&q=72" width="700" height="900" alt="夜晚灯光下的足球场" fetchpriority="high" />
           <div class="poster-top">A Father’s Day Sports Documentary</div>
           <div class="ball" id="ball" aria-hidden="true"></div>
           <div class="poster-tag">有些人不站在聚光灯下，<br>却永远是家的主角。</div>
           <div class="score-card" id="scoreCard">
-            <div class="score"><span>爸爸</span><strong><span id="homeScore">1</span> : 0</strong><em>LIVE</em></div>
+            <div class="score"><span>爸爸</span><strong id="scoreMain"><span id="homeScore">1</span> : 0</strong><em>直播中</em></div>
             <p id="scoreSub">全场最佳：陪伴、担当、热爱</p>
             <div class="score-stats">
               <div>
@@ -714,9 +937,18 @@
   </main>
 
   <script>
+    const pageRoot = document.getElementById('pageRoot');
     const button = document.getElementById('goalButton');
     const ball = document.getElementById('ball');
     const banner = document.getElementById('goalBanner');
+    const flashWhite = document.getElementById('flashWhite');
+    const impactRings = document.getElementById('impactRings');
+    const commentaryBox = document.getElementById('commentaryBox');
+    const commentaryText = document.getElementById('commentaryText');
+    const finaleBox = document.getElementById('finaleBox');
+    const poster = document.getElementById('poster');
+    const topbar = document.getElementById('topbar');
+    const scoreMain = document.getElementById('scoreMain');
     const scoreCard = document.getElementById('scoreCard');
     const homeScore = document.getElementById('homeScore');
     const goalCount = document.getElementById('goalCount');
@@ -726,12 +958,24 @@
     let score = 1;
     let goals = 0;
 
+    setTimeout(() => {
+      pageRoot.classList.add('ready');
+    }, 3600);
+
     const highlightLines = [
       '爸爸生涯高光时刻 · 开场即定调',
       '爸爸生涯高光时刻 · 中场稳住全局',
       '爸爸生涯高光时刻 · 终场前完成绝杀',
       '爸爸生涯高光时刻 · 全场节奏掌控者',
       '爸爸生涯高光时刻 · 主场纪录再次被刷新'
+    ];
+
+    const commentaryLines = [
+      '这不是普通进球，这是今晚纪录片的第一个高光镜头。',
+      '漂亮！爸爸再次把比赛带进自己的节奏。',
+      '关键时刻的稳定输出，这就是队长级表现。',
+      '镜头已经给到看台，所有掌声都属于爸爸。',
+      '又一粒进球写进今晚的回放剪辑，纪录继续刷新。'
     ];
 
     function createConfetti() {
@@ -756,6 +1000,13 @@
     button.addEventListener('click', () => {
       ball.classList.remove('goal');
       banner.classList.remove('on');
+      flashWhite.classList.remove('on');
+      impactRings.classList.remove('on');
+      commentaryBox.classList.remove('on');
+      finaleBox.classList.remove('on');
+      poster.classList.remove('scored');
+      topbar.classList.remove('alert');
+      scoreMain.classList.remove('bump');
       scoreCard.classList.remove('scored');
       recordTag.classList.remove('live');
       void ball.offsetWidth;
@@ -766,11 +1017,24 @@
       scoreSub.textContent = goals === 1 ? '纪录片瞬间：第一球已被镜头捕捉' : `纪录片瞬间：第 ${goals} 球写进今晚的高光剪辑`;
       highlightText.textContent = highlightLines[Math.min(goals - 1, highlightLines.length - 1)];
       recordTag.textContent = goals === 1 ? '纪录已刷新' : `纪录刷新 × ${goals}`;
+      commentaryText.textContent = commentaryLines[Math.min(goals - 1, commentaryLines.length - 1)];
       ball.classList.add('goal');
       banner.classList.add('on');
+      flashWhite.classList.add('on');
+      impactRings.classList.add('on');
+      commentaryBox.classList.add('on');
+      poster.classList.add('scored');
+      topbar.classList.add('alert');
+      scoreMain.classList.add('bump');
       scoreCard.classList.add('scored');
       recordTag.classList.add('live');
       createConfetti();
+
+      if (goals >= 5) {
+        setTimeout(() => {
+          finaleBox.classList.add('on');
+        }, 900);
+      }
     });
   </script>
 </body>
