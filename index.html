@@ -681,9 +681,17 @@
           <div class="poster-top">A Father’s Day Sports Documentary</div>
           <div class="ball" id="ball" aria-hidden="true"></div>
           <div class="poster-tag">有些人不站在聚光灯下，<br>却永远是家的主角。</div>
-          <div class="score-card">
-            <div class="score"><span>爸爸</span><strong>1 : 0</strong><span>岁月</span></div>
-            <p>全场最佳：陪伴、担当、热爱</p>
+          <div class="score-card" id="scoreCard">
+            <div class="score"><span>爸爸</span><strong><span id="homeScore">1</span> : 0</strong><em>LIVE</em></div>
+            <p id="scoreSub">全场最佳：陪伴、担当、热爱</p>
+            <div class="score-stats">
+              <div>
+                <strong>本场进球数 <span id="goalCount">0</span></strong>
+                <span id="highlightText">爸爸生涯高光时刻 · 开场即定调</span>
+                <div class="broadcast-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="record-tag" id="recordTag">纪录待刷新</div>
+            </div>
           </div>
         </div>
       </aside>
@@ -709,6 +717,22 @@
     const button = document.getElementById('goalButton');
     const ball = document.getElementById('ball');
     const banner = document.getElementById('goalBanner');
+    const scoreCard = document.getElementById('scoreCard');
+    const homeScore = document.getElementById('homeScore');
+    const goalCount = document.getElementById('goalCount');
+    const scoreSub = document.getElementById('scoreSub');
+    const highlightText = document.getElementById('highlightText');
+    const recordTag = document.getElementById('recordTag');
+    let score = 1;
+    let goals = 0;
+
+    const highlightLines = [
+      '爸爸生涯高光时刻 · 开场即定调',
+      '爸爸生涯高光时刻 · 中场稳住全局',
+      '爸爸生涯高光时刻 · 终场前完成绝杀',
+      '爸爸生涯高光时刻 · 全场节奏掌控者',
+      '爸爸生涯高光时刻 · 主场纪录再次被刷新'
+    ];
 
     function createConfetti() {
       const pieces = ['★', '◆', '●', '⚽', 'GOAL'];
@@ -732,9 +756,20 @@
     button.addEventListener('click', () => {
       ball.classList.remove('goal');
       banner.classList.remove('on');
+      scoreCard.classList.remove('scored');
+      recordTag.classList.remove('live');
       void ball.offsetWidth;
+      score += 1;
+      goals += 1;
+      homeScore.textContent = String(score);
+      goalCount.textContent = String(goals);
+      scoreSub.textContent = goals === 1 ? '纪录片瞬间：第一球已被镜头捕捉' : `纪录片瞬间：第 ${goals} 球写进今晚的高光剪辑`;
+      highlightText.textContent = highlightLines[Math.min(goals - 1, highlightLines.length - 1)];
+      recordTag.textContent = goals === 1 ? '纪录已刷新' : `纪录刷新 × ${goals}`;
       ball.classList.add('goal');
       banner.classList.add('on');
+      scoreCard.classList.add('scored');
+      recordTag.classList.add('live');
       createConfetti();
     });
   </script>
